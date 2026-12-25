@@ -3,61 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>منى — ملاك الرحمة | مساحتكِ للتحفيز والإلهام</title>
-    
+    <title>منى — نجمة الشمال | هدية التحفيز والإلهام</title>
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
-    
+
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
         /* الثيمات اللونية الثلاثة الاحترافية (طبية وهادئة) */
         :root {
-            /* 1. أزرق طبي هادئ (الافتراضي) */
             --bg-gradient: radial-gradient(circle at 50% 15%, #0c3b4a 0%, #071e2b 55%, #030b12 100%);
             --accent-color: #7ee8e1;
             --accent-secondary: #bae6fd;
             --accent-glow: rgba(126, 232, 225, 0.32);
             --border-subtle: rgba(126, 232, 225, 0.28);
-            --glass-bg: rgba(8, 28, 38, 0.62);
+            --glass-bg: rgba(8, 28, 38, 0.65);
             --btn-gradient: linear-gradient(135deg, #0d7a82 0%, #084252 100%);
             --btn-hover: linear-gradient(135deg, #119aa3 0%, #0b576b 100%);
             --particle-color: rgba(126, 232, 225, 0.48);
-            --ecg-color: rgba(126, 232, 225, 0.38);
+            --ecg-color: rgba(126, 232, 225, 0.42);
         }
 
         body.theme-emerald {
-            /* 2. أخضر زمردي نقي */
             --bg-gradient: radial-gradient(circle at 50% 15%, #0d4234 0%, #06211a 55%, #020d0a 100%);
             --accent-color: #6ee7b7;
             --accent-secondary: #a7f3d0;
             --accent-glow: rgba(110, 231, 183, 0.3);
             --border-subtle: rgba(110, 231, 183, 0.28);
-            --glass-bg: rgba(6, 30, 23, 0.62);
+            --glass-bg: rgba(6, 30, 23, 0.65);
             --btn-gradient: linear-gradient(135deg, #059669 0%, #065f46 100%);
             --btn-hover: linear-gradient(135deg, #10b981 0%, #047857 100%);
             --particle-color: rgba(110, 231, 183, 0.45);
-            --ecg-color: rgba(110, 231, 183, 0.38);
+            --ecg-color: rgba(110, 231, 183, 0.42);
         }
 
         body.theme-royal-night {
-            /* 3. أزرق ليلي ملكي */
             --bg-gradient: radial-gradient(circle at 50% 15%, #1e2d5a 0%, #0f172a 55%, #060913 100%);
             --accent-color: #93c5fd;
             --accent-secondary: #dbeafe;
             --accent-glow: rgba(147, 197, 253, 0.3);
             --border-subtle: rgba(147, 197, 253, 0.28);
-            --glass-bg: rgba(15, 23, 42, 0.65);
+            --glass-bg: rgba(15, 23, 42, 0.68);
             --btn-gradient: linear-gradient(135deg, #2563eb 0%, #1e3a8a 100%);
             --btn-hover: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
             --particle-color: rgba(147, 197, 253, 0.45);
-            --ecg-color: rgba(147, 197, 253, 0.38);
+            --ecg-color: rgba(147, 197, 253, 0.42);
         }
 
         * { box-sizing: border-box; }
@@ -83,13 +80,12 @@
             z-index: 0;
         }
 
-        /* البطاقة الزجاجية الاحترافية */
         .glass-card {
             background: var(--glass-bg);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border: 1px solid var(--border-subtle);
-            box-shadow: 
+            box-shadow:
                 0 25px 60px rgba(0, 0, 0, 0.55),
                 0 0 38px var(--accent-glow),
                 inset 0 1px 0 rgba(255, 255, 255, 0.12);
@@ -102,7 +98,28 @@
             transition: color 0.7s ease, text-shadow 0.7s ease;
         }
 
-        /* خط نبض القلب (ECG) الاحترافي */
+        /* منع أي قص للنص نهائياً في جميع البطاقات */
+        .no-clip-text,
+        .daily-quote-text,
+        #quote-display,
+        #daily-quote {
+            white-space: normal;
+            overflow: visible;
+            text-overflow: clip;
+            display: block;
+            -webkit-line-clamp: unset;
+            max-width: 100%;
+            min-width: 0;
+            overflow-wrap: break-word;
+            word-break: normal;
+        }
+
+        /* مستويات حجم الخط للبطاقة الرئيسية */
+        .font-size-sm #quote-display { font-size: clamp(1.35rem, 2.6vw, 1.75rem); }
+        .font-size-md #quote-display { font-size: clamp(1.6rem, 3.2vw, 2.15rem); }
+        .font-size-lg #quote-display { font-size: clamp(1.9rem, 3.8vw, 2.55rem); }
+
+        /* خط نبض القلب (ECG) */
         .ecg-line {
             stroke: var(--ecg-color);
             stroke-dasharray: 620;
@@ -116,7 +133,6 @@
             100% { stroke-dashoffset: -620; opacity: 0; }
         }
 
-        /* الأزرار */
         .btn-primary-pro {
             background: var(--btn-gradient);
             border: 1px solid var(--border-subtle);
@@ -149,12 +165,10 @@
             box-shadow: 0 0 14px var(--accent-glow);
         }
 
-        /* حركات انتقال العبارات */
-        .quote-text { transition: opacity 0.38s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
-        .quote-exit { opacity: 0; transform: translateY(12px) scale(0.98); }
+        .quote-text { transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+        .quote-exit { opacity: 0; transform: translateY(10px) scale(0.98); }
         .quote-enter { opacity: 1; transform: translateY(0) scale(1); }
 
-        /* شرارات ضوئية راقية عند الضغط */
         .spark-item {
             position: fixed;
             pointer-events: none;
@@ -173,52 +187,110 @@
         .custom-scroll::-webkit-scrollbar { width: 6px; }
         .custom-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); border-radius: 99px; }
         .custom-scroll::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 99px; }
+
+        /* تنسيق الطباعة لبطاقة الإهداء فقط */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                padding: 0 !important;
+            }
+            #bg-canvas, header, main, #toast, #favs-modal, #welcome-overlay, .no-print {
+                display: none !important;
+            }
+            #gift-modal {
+                position: static !important;
+                display: flex !important;
+                background: transparent !important;
+                backdrop-filter: none !important;
+                padding: 0 !important;
+            }
+            #gift-card-box {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                border: 2px solid #0d7a82 !important;
+                box-shadow: none !important;
+                max-width: 100% !important;
+            }
+            #gift-quote-text {
+                color: #0f172a !important;
+            }
+        }
     </style>
 </head>
-<body class="flex flex-col items-center justify-start px-3 sm:px-6 py-5 sm:py-8 relative">
+<body class="flex flex-col items-center justify-start px-3 sm:px-6 py-5 sm:py-8 relative font-size-md">
 
     <!-- خلفية الكانفاس الهادئة -->
     <canvas id="bg-canvas"></canvas>
 
+    <!-- شاشة افتتاحية أنيقة قابلة للتخطي -->
+    <div id="welcome-overlay" class="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-[#030b12]/90 backdrop-blur-md transition-opacity duration-500">
+        <div class="glass-card w-full max-w-lg rounded-[2rem] p-8 sm:p-10 text-center space-y-5 relative overflow-hidden">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-white/5 border border-[var(--accent-color)]/40 flex items-center justify-center">
+                <i class="fa-solid fa-award text-3xl text-[var(--accent-color)]"></i>
+            </div>
+            <p class="text-xs uppercase tracking-widest text-[var(--accent-color)] font-semibold">هدية تقدير وإلهام</p>
+            <h2 class="font-amiri text-4xl sm:text-5xl font-bold name-glow">منى — نجمة الشمال</h2>
+            <p class="text-sm sm:text-base text-white/80 leading-relaxed no-clip-text">
+                 2004 • 300 رسالة تحفيز وفخر بمهنة الطب والتمريض، صُممت لترافقكِ في أيام المناوبة والاجتهاد والطموح.
+            </p>
+            <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button id="enter-gift-btn" class="btn-primary-pro w-full sm:w-auto px-8 py-3.5 rounded-full font-cairo font-semibold text-white flex items-center justify-center gap-2 cursor-pointer">
+                    <span>افتحي الهدية</span>
+                    <i class="fa-solid fa-arrow-left text-xs"></i>
+                </button>
+                <button id="skip-welcome-btn" class="btn-glass w-full sm:w-auto px-5 py-3.5 rounded-full text-xs sm:text-sm text-white/75 cursor-pointer">
+                    تخطي
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- إشعار Toast -->
-    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[70] px-5 py-2.5 rounded-full glass-card text-xs sm:text-sm flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 -translate-y-4 whitespace-nowrap">
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[90] px-5 py-2.5 rounded-full glass-card text-xs sm:text-sm flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 -translate-y-4 whitespace-nowrap">
         <i class="fa-solid fa-circle-check text-[var(--accent-color)]"></i>
         <span id="toast-msg">تم نسخ العبارة بنجاح</span>
     </div>
 
     <!-- الشريط العلوي -->
     <header class="relative z-10 w-full max-w-3xl mx-auto flex flex-wrap items-center justify-between gap-3 mb-5 px-2">
-        <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full glass-card flex items-center justify-center border border-[var(--accent-color)]/40">
+        <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-full glass-card flex items-center justify-center border border-[var(--accent-color)]/40 shrink-0">
                 <i class="fa-solid fa-user-doctor text-[var(--accent-color)] text-lg"></i>
             </div>
-            <div>
-                <div class="flex items-center gap-2">
-                    <span class="font-cairo font-bold text-lg text-white">مُنى</span>
+            <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-cairo font-bold text-lg text-white">منى</span>
                     <span class="px-2.5 py-0.5 rounded-full text-[11px] bg-white/10 border border-[var(--accent-color)]/30 text-[var(--accent-color)] font-medium">
                         فخر الطب والإنسانية • 2004
                     </span>
                 </div>
-                <p class="text-[11px] text-white/60">300 رسالة تحفيز وتقدير وإلهام مهني</p>
+                <p class="text-[11px] text-white/60 no-clip-text">300 رسالة تحفيز وتقدير وإلهام مهني</p>
             </div>
         </div>
 
-        <div class="flex items-center gap-2">
-            <!-- عداد التقدير والإعجاب -->
+        <div class="flex flex-wrap items-center gap-2">
+            <!-- عداد التقدير والنجمة -->
             <div class="btn-glass px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 text-white/85" title="عدد نقاط الإلهام والتقدير">
                 <i class="fa-solid fa-star text-[var(--accent-color)]"></i>
                 <span id="tap-counter" class="font-bold">0</span>
             </div>
 
             <!-- زر فتح المفضلة -->
-            <button id="open-favs-btn" class="btn-glass px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 text-white/90" title="العبارات المحفوظة">
+            <button id="open-favs-btn" class="btn-glass px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 text-white/90 cursor-pointer" title="العبارات المحفوظة">
                 <i class="fa-solid fa-bookmark text-[var(--accent-color)]"></i>
                 <span class="hidden sm:inline">المفضلة</span>
                 <span id="fav-count-badge" class="px-1.5 py-0.5 rounded-full bg-[var(--accent-color)]/20 text-[var(--accent-color)] text-[10px] font-bold">0</span>
             </button>
 
+            <!-- زر بطاقة الإهداء -->
+            <button id="open-gift-btn" class="btn-glass px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 text-white/90 cursor-pointer" title="بطاقة إهداء قابلة للطباعة والمشاركة">
+                <i class="fa-solid fa-certificate text-[var(--accent-color)]"></i>
+                <span class="hidden sm:inline">بطاقة إهداء</span>
+            </button>
+
             <!-- زر تبديل الثيمات -->
-            <button id="theme-btn" class="btn-glass px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 text-white/90" title="تغيير السمة اللونية">
+            <button id="theme-btn" class="btn-glass px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 text-white/90 cursor-pointer" title="تغيير السمة اللونية">
                 <i class="fa-solid fa-palette text-[var(--accent-color)]"></i>
                 <span id="theme-label" class="hidden sm:inline">أزرق طبي</span>
             </button>
@@ -230,19 +302,19 @@
 
         <!-- أزرار تصفية الفئات -->
         <nav class="w-full flex flex-wrap items-center justify-center gap-2 px-1" aria-label="تصفية العبارات">
-            <button data-cat="all" class="cat-btn btn-glass active-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium flex items-center gap-1.5">
+            <button data-cat="all" class="cat-btn btn-glass active-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium flex items-center gap-1.5 cursor-pointer">
                 <i class="fa-solid fa-layer-group"></i>
                 <span>الكل (300)</span>
             </button>
-            <button data-cat="medical" class="cat-btn btn-glass px-4 py-2 rounded-full text-xs sm:text-sm font-medium flex items-center gap-1.5">
+            <button data-cat="medical" class="cat-btn btn-glass px-4 py-2 rounded-full text-xs sm:text-sm font-medium flex items-center gap-1.5 cursor-pointer">
                 <i class="fa-solid fa-stethoscope"></i>
                 <span>الطب والرحمة (100)</span>
             </button>
-            <button data-cat="dreams" class="cat-btn btn-glass px-4 py-2 rounded-full text-xs sm:text-sm font-medium flex items-center gap-1.5">
+            <button data-cat="dreams" class="cat-btn btn-glass px-4 py-2 rounded-full text-xs sm:text-sm font-medium flex items-center gap-1.5 cursor-pointer">
                 <i class="fa-solid fa-award"></i>
                 <span>طموح 2004 (100)</span>
             </button>
-            <button data-cat="positive" class="cat-btn btn-glass px-4 py-2 rounded-full text-xs sm:text-sm font-medium flex items-center gap-1.5">
+            <button data-cat="positive" class="cat-btn btn-glass px-4 py-2 rounded-full text-xs sm:text-sm font-medium flex items-center gap-1.5 cursor-pointer">
                 <i class="fa-solid fa-sun"></i>
                 <span>طاقة وامتنان (100)</span>
             </button>
@@ -250,35 +322,40 @@
 
         <!-- البطاقة الزجاجية المركزية -->
         <section class="glass-card w-full rounded-[2rem] p-6 sm:p-10 text-center relative overflow-hidden">
-            
-            <!-- توهجات خلفية ناعمة -->
+
             <div class="absolute -top-24 -right-24 w-60 h-60 rounded-full opacity-20 blur-3xl pointer-events-none" style="background: var(--accent-color);"></div>
             <div class="absolute -bottom-24 -left-24 w-60 h-60 rounded-full opacity-15 blur-3xl pointer-events-none" style="background: var(--accent-secondary);"></div>
 
-            <!-- شارة الفئة + اسم منى + خط نبض القلب -->
+            <!-- شارة الفئة + اسم منى + خط نبض القلب + أداة حجم الخط -->
             <div class="relative z-10 flex flex-col items-center mb-4">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs text-[var(--accent-color)] mb-3">
-                    <i id="cat-badge-icon" class="fa-solid fa-stethoscope"></i>
-                    <span id="cat-badge-label">الطب والرحمة</span>
+                <div class="w-full flex items-center justify-between gap-2 mb-3">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs text-[var(--accent-color)]">
+                        <i id="cat-badge-icon" class="fa-solid fa-stethoscope"></i>
+                        <span id="cat-badge-label">الطب والرحمة</span>
+                    </div>
+
+                    <!-- تبديل حجم الخط (3 مستويات) -->
+                    <div class="inline-flex items-center gap-1 p-1 rounded-full bg-white/5 border border-white/10" title="مستوى حجم الخط">
+                        <button data-font="font-size-sm" class="font-size-btn px-2 py-0.5 rounded-full text-[11px] text-white/70 hover:text-white cursor-pointer">أ-</button>
+                        <button data-font="font-size-md" class="font-size-btn px-2 py-0.5 rounded-full text-xs bg-white/15 text-[var(--accent-color)] font-bold cursor-pointer">أ</button>
+                        <button data-font="font-size-lg" class="font-size-btn px-2 py-0.5 rounded-full text-sm text-white/70 hover:text-white cursor-pointer">أ+</button>
+                    </div>
                 </div>
 
                 <h1 class="font-amiri text-5xl sm:text-6xl font-bold name-glow tracking-wide leading-tight">
-                    مُنـى
+                    منـى
                 </h1>
-                <p class="text-xs sm:text-sm text-white/60 mt-1">ملاك الرحمة • مساحتكِ للتحفيز والإلهام</p>
+                <p class="text-xs sm:text-sm text-white/60 mt-1 no-clip-text">ملاك الرحمة • مساحتكِ للتحفيز والإلهام</p>
 
-                <!-- خط نبض قلب طبي أنيق (ECG) -->
                 <svg class="w-48 sm:w-60 h-8 mt-2 opacity-85" viewBox="0 0 260 40" fill="none">
                     <path class="ecg-line" d="M0 20 H75 L86 20 L94 6 L104 34 L114 10 L122 26 L130 20 H260" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
             </div>
 
-            <!-- مساحة عرض العبارة -->
+            <!-- مساحة عرض العبارة الرئيسية -->
             <div class="relative z-10 min-h-[165px] sm:min-h-[190px] flex flex-col items-center justify-center my-3 px-2">
                 <i class="fa-solid fa-quote-right text-2xl sm:text-3xl opacity-20 mb-2" style="color: var(--accent-color);"></i>
-                <p id="quote-display" class="quote-text quote-enter font-amiri text-2xl sm:text-3xl md:text-[2.1rem] leading-[1.7] sm:leading-[1.85] text-white/95 max-w-2xl">
-                    <!-- يتم حقن العبارة هنا -->
-                </p>
+                <p id="quote-display" class="quote-text quote-enter font-amiri leading-[1.75] sm:leading-[1.85] text-white/95 max-w-2xl no-clip-text"></p>
                 <i class="fa-solid fa-quote-left text-2xl sm:text-3xl opacity-20 mt-2" style="color: var(--accent-color);"></i>
             </div>
 
@@ -303,62 +380,109 @@
 
             <!-- أزرار التحكم الثانوية -->
             <div class="relative z-10 flex flex-wrap items-center justify-center gap-2 sm:gap-3 pt-4 border-t border-white/10">
-                <button id="prev-btn" class="btn-glass px-3.5 py-2.5 rounded-full text-xs sm:text-sm text-white/85 flex items-center gap-1.5">
+                <button id="prev-btn" class="btn-glass px-3.5 py-2.5 rounded-full text-xs sm:text-sm text-white/85 flex items-center gap-1.5 cursor-pointer">
                     <i class="fa-solid fa-chevron-right"></i>
                     <span class="hidden sm:inline">السابقة</span>
                 </button>
 
-                <button id="random-btn" class="btn-glass px-3.5 py-2.5 rounded-full text-xs sm:text-sm text-white/85 flex items-center gap-1.5">
+                <button id="random-btn" class="btn-glass px-3.5 py-2.5 rounded-full text-xs sm:text-sm text-white/85 flex items-center gap-1.5 cursor-pointer">
                     <i class="fa-solid fa-shuffle"></i>
                     <span>عشوائية</span>
                 </button>
 
-                <button id="fav-btn" class="btn-glass px-3.5 py-2.5 rounded-full text-xs sm:text-sm text-white/85 flex items-center gap-1.5" title="حفظ في المفضلة">
+                <button id="fav-btn" class="btn-glass px-3.5 py-2.5 rounded-full text-xs sm:text-sm text-white/85 flex items-center gap-1.5 cursor-pointer" title="حفظ في المفضلة">
                     <i id="fav-icon" class="fa-regular fa-bookmark"></i>
                     <span class="hidden sm:inline">حفظ</span>
                 </button>
 
-                <button id="copy-btn" class="btn-glass px-3.5 py-2.5 rounded-full text-xs sm:text-sm text-white/85 flex items-center gap-1.5">
+                <button id="copy-btn" class="btn-glass px-3.5 py-2.5 rounded-full text-xs sm:text-sm text-white/85 flex items-center gap-1.5 cursor-pointer">
                     <i class="fa-regular fa-copy"></i>
                     <span>نسخ</span>
                 </button>
 
-                <button id="auto-btn" class="btn-glass px-3.5 py-2.5 rounded-full text-xs sm:text-sm text-white/85 flex items-center gap-1.5">
+                <button id="auto-btn" class="btn-glass px-3.5 py-2.5 rounded-full text-xs sm:text-sm text-white/85 flex items-center gap-1.5 cursor-pointer">
                     <i id="auto-icon" class="fa-solid fa-play"></i>
                     <span id="auto-label">تلقائي</span>
                 </button>
             </div>
+
+            <!-- تلميح اختصارات لوحة المفاتيح -->
+            <p class="relative z-10 mt-4 text-[11px] text-white/45 hidden sm:block">
+                اختصارات: <span class="text-white/70">Space</span> لعبارة جديدة • <span class="text-white/70">← / →</span> للتنقل
+            </p>
         </section>
 
-        <!-- بطاقة رسالة اليوم -->
-        <section class="glass-card w-full rounded-2xl px-5 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-right">
-            <div class="flex items-center gap-2 text-xs text-[var(--accent-color)] font-semibold shrink-0">
-                <i class="fa-solid fa-compass"></i>
-                <span>رسالة اليوم لكِ:</span>
+        <!-- بطاقة رسالة اليوم (غير مقصوصة نهائياً + زر نسخ خاص) -->
+        <section class="glass-card w-full rounded-2xl px-5 py-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 text-xs sm:text-sm text-[var(--accent-color)] font-semibold">
+                    <i class="fa-solid fa-compass"></i>
+                    <span>رسالة اليوم لكِ:</span>
+                </div>
+                <button id="copy-daily-btn" class="btn-glass px-3 py-1 rounded-full text-xs text-white/85 flex items-center gap-1.5 cursor-pointer" title="نسخ رسالة اليوم">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>نسخ</span>
+                </button>
             </div>
-            <p id="daily-quote" class="font-amiri text-base sm:text-lg text-white/90 truncate max-w-full"></p>
+            <p id="daily-quote" class="daily-quote-text font-amiri text-lg sm:text-xl leading-relaxed text-white/95"></p>
         </section>
 
-        <!-- تذييل احترافي -->
-        <footer class="mt-2 mb-4 text-center text-xs text-white/45 font-light">
-            منصة تقدير وإلهام مخصصة لملاك الرحمة <span class="text-[var(--accent-color)]">منى</span> • مواليد 2004
+        <!-- تذييل واضح غير مقصوص -->
+        <footer class="mt-2 mb-5 text-center text-xs sm:text-sm text-white/60 no-clip-text px-2">
+            منصة تقدير وإلهام مخصصة لنجمة الشمال <span class="text-[var(--accent-color)] font-semibold">منى</span> •  2004
         </footer>
     </main>
 
     <!-- نافذة المفضلة المنبثقة -->
-    <div id="favs-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-        <div class="glass-card w-full max-w-xl max-h-[80vh] rounded-3xl p-6 flex flex-col relative">
-            <div class="flex items-center justify-between pb-3 border-b border-white/10">
+    <div id="favs-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="glass-card w-full max-w-xl max-h-[82vh] rounded-3xl p-6 flex flex-col relative">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
                 <div class="flex items-center gap-2">
                     <i class="fa-solid fa-bookmark text-[var(--accent-color)]"></i>
                     <h2 class="font-cairo font-bold text-lg text-white">رسائل منى المحفوظة</h2>
                 </div>
-                <button id="close-favs-btn" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 transition">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
+                <div class="flex items-center gap-2">
+                    <button id="export-favs-btn" class="btn-glass px-3 py-1.5 rounded-full text-xs text-white/90 flex items-center gap-1.5 cursor-pointer" title="نسخ أو تصدير المفضلة">
+                        <i class="fa-solid fa-download text-[var(--accent-color)]"></i>
+                        <span>تصدير</span>
+                    </button>
+                    <button id="close-favs-btn" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 transition cursor-pointer">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
             </div>
-            <div id="favs-list" class="custom-scroll overflow-y-auto py-4 space-y-3 flex-1">
-                <!-- تُحقن العبارات المحفوظة هنا -->
+            <div id="favs-list" class="custom-scroll overflow-y-auto py-4 space-y-3 flex-1"></div>
+        </div>
+    </div>
+
+    <!-- نافذة بطاقة الإهداء القابلة للطباعة والمشاركة -->
+    <div id="gift-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div id="gift-card-box" class="glass-card w-full max-w-xl rounded-[2rem] p-7 sm:p-9 text-center space-y-5 relative">
+            <button id="close-gift-btn" class="no-print absolute top-5 left-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 transition cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/5 border border-[var(--accent-color)]/30 text-xs text-[var(--accent-color)]">
+                <i class="fa-solid fa-certificate"></i>
+                <span>بطاقة تقدير وإلهام مهني</span>
+            </div>
+
+            <h2 class="font-amiri text-4xl font-bold name-glow">منى — نجمة الشمال</h2>
+            <p class="text-xs text-white/65">  • <span id="gift-date"></span></p>
+
+            <div class="py-5 px-4 rounded-2xl bg-white/5 border border-white/10">
+                <p id="gift-quote-text" class="font-amiri text-2xl sm:text-3xl leading-relaxed text-white/95 no-clip-text"></p>
+            </div>
+
+            <div class="no-print flex flex-wrap items-center justify-center gap-3 pt-2">
+                <button id="print-gift-btn" class="btn-primary-pro px-6 py-2.5 rounded-full text-sm font-cairo font-semibold text-white flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-print"></i>
+                    <span>طباعة البطاقة</span>
+                </button>
+                <button id="copy-gift-btn" class="btn-glass px-5 py-2.5 rounded-full text-sm text-white/90 flex items-center gap-2 cursor-pointer">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>نسخ نص الإهداء</span>
+                </button>
             </div>
         </div>
     </div>
@@ -366,10 +490,7 @@
     <script>
         /* =========================================================
            1. مصفوفة الـ 300 عبارة فريدة (تحفيز، فخر مهني، طموح، امتنان)
-           بدون أي عبارات غزل أو رومانسية
            ========================================================= */
-
-        // الفئة الأولى: 100 عبارة تحفيز وفخر بمهنة الطب والتمريض والرحمة
         const medicalQuotes = [
             "يا منى، معطفكِ الأبيض ليس مجرد زيٍّ للعمل، بل هو تاجُ رحمةٍ ومسؤوليةٍ يليق بعطائكِ.",
             "كم أنتِ عظيمة يا منى حين تخففين ألم مريضٍ بكلمةٍ مطمئنة وموقفٍ إنساني نبيل.",
@@ -473,7 +594,6 @@
             "أنتِ ملاك الرحمة بالفعل والعمل، ومستقبلكِ سيشهد إنجازاتكِ الكبرى."
         ];
 
-        // الفئة الثانية: 100 عبارة طموح وأحلام مواليد 2004
         const dreamsQuotes = [
             "مواليد 2004 يا منى.. جيل الطموح الواعي، وأنتِ من أرقى نماذجه المشرقة.",
             "في عمركِ هذا تحملين فكراً ناضجاً وطموحاً يتجاوز كل التوقعات التقليدية.",
@@ -577,7 +697,6 @@
             "ستبقين دائماً مثالاً مشرقاً للإصرار والنجاح في جيل 2004."
         ];
 
-        // الفئة الثالثة: 100 عبارة طاقة إيجابية وتقدير وامتنان
         const positiveQuotes = [
             "أنتِ كافيةٌ ورائعةٌ تماماً كما أنتِ اليوم يا منى، فكوني فخورةً بنفسكِ.",
             "خذي نفساً عميقاً اليوم؛ أنتِ تبذلين ما بوسعكِ، وذلك أمرٌ يستحق التقدير.",
@@ -681,7 +800,6 @@
             "مع تمنياتي الدائمة لكِ بمستقبلٍ يزخر بالنجاح والصحة والسلام."
         ];
 
-        // تجميع الـ 300 عبارة في مصفوفة واحدة منظمة
         const allQuotes = [
             ...medicalQuotes.map((text, idx) => ({ id: `med-${idx}`, cat: 'medical', catLabel: 'الطب والرحمة', icon: 'fa-stethoscope', text })),
             ...dreamsQuotes.map((text, idx) => ({ id: `drm-${idx}`, cat: 'dreams', catLabel: 'طموح 2004', icon: 'fa-award', text })),
@@ -694,6 +812,7 @@
         let currentCategory = 'all';
         let filteredQuotes = [...allQuotes];
         let currentIndex = 0;
+        let currentFontClass = 'font-size-md';
         let autoPlayInterval = null;
         let progressInterval = null;
         const AUTO_DURATION = 5500;
@@ -708,7 +827,10 @@
         ];
         let currentThemeIdx = 0;
 
-        // عناصر الواجهة
+        const welcomeOverlay = document.getElementById('welcome-overlay');
+        const enterGiftBtn = document.getElementById('enter-gift-btn');
+        const skipWelcomeBtn = document.getElementById('skip-welcome-btn');
+
         const quoteDisplay = document.getElementById('quote-display');
         const quoteCounter = document.getElementById('quote-counter');
         const catBadgeLabel = document.getElementById('cat-badge-label');
@@ -725,6 +847,7 @@
         const randomBtn = document.getElementById('random-btn');
         const favBtn = document.getElementById('fav-btn');
         const copyBtn = document.getElementById('copy-btn');
+        const copyDailyBtn = document.getElementById('copy-daily-btn');
         const autoBtn = document.getElementById('auto-btn');
         const autoIcon = document.getElementById('auto-icon');
         const autoLabel = document.getElementById('auto-label');
@@ -736,7 +859,28 @@
         const favsModal = document.getElementById('favs-modal');
         const openFavsBtn = document.getElementById('open-favs-btn');
         const closeFavsBtn = document.getElementById('close-favs-btn');
+        const exportFavsBtn = document.getElementById('export-favs-btn');
         const favsList = document.getElementById('favs-list');
+
+        const giftModal = document.getElementById('gift-modal');
+        const openGiftBtn = document.getElementById('open-gift-btn');
+        const closeGiftBtn = document.getElementById('close-gift-btn');
+        const printGiftBtn = document.getElementById('print-gift-btn');
+        const copyGiftBtn = document.getElementById('copy-gift-btn');
+        const giftQuoteText = document.getElementById('gift-quote-text');
+        const giftDate = document.getElementById('gift-date');
+
+        function applyBodyClasses() {
+            const themeClass = themes[currentThemeIdx].className;
+            document.body.className = `flex flex-col items-center justify-start px-3 sm:px-6 py-5 sm:py-8 relative ${currentFontClass} ${themeClass}`.trim();
+        }
+
+        function closeWelcome() {
+            welcomeOverlay.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => { welcomeOverlay.style.display = 'none'; }, 450);
+        }
+        enterGiftBtn.addEventListener('click', closeWelcome);
+        skipWelcomeBtn.addEventListener('click', closeWelcome);
 
         function updateFavUI() {
             favCountBadge.textContent = favorites.length;
@@ -772,7 +916,7 @@
                 updateFavUI();
                 quoteDisplay.classList.remove('quote-exit');
                 quoteDisplay.classList.add('quote-enter');
-            }, 250);
+            }, 220);
         }
 
         function showToast(msg) {
@@ -785,7 +929,22 @@
             }, 2200);
         }
 
-        /* شرارات ضوئية راقية (بدون قلوب) */
+        function copyTextFallback(text, successMsg) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch {
+                showToast('تم تجهيز النص للنسخ');
+            }
+            document.body.removeChild(textarea);
+        }
+
         function createLightSparks(x, y, count = 14) {
             const symbols = ['✦', '✧', '✚', '•'];
             const colors = ['#7ee8e1', '#6ee7b7', '#93c5fd', '#e0f2fe'];
@@ -816,7 +975,6 @@
             localStorage.setItem('mona_pro_tap_count', tapCount);
         }
 
-        /* تصفية الفئات */
         document.querySelectorAll('.cat-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active-pill'));
@@ -831,21 +989,34 @@
             });
         });
 
-        /* أزرار التنقل والتفاعل */
-        nextBtn.addEventListener('click', (e) => {
+        document.querySelectorAll('.font-size-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentFontClass = btn.dataset.font;
+                applyBodyClasses();
+                document.querySelectorAll('.font-size-btn').forEach(b => {
+                    b.className = 'font-size-btn px-2 py-0.5 rounded-full text-xs text-white/70 hover:text-white cursor-pointer';
+                });
+                btn.className = 'font-size-btn px-2 py-0.5 rounded-full text-xs bg-white/15 text-[var(--accent-color)] font-bold cursor-pointer';
+            });
+        });
+
+        function goNext(e) {
             currentIndex = (currentIndex + 1) % filteredQuotes.length;
             renderQuote(currentIndex);
             incrementTapCounter();
             const rect = nextBtn.getBoundingClientRect();
-            createLightSparks(e.clientX || rect.left + rect.width / 2, e.clientY || rect.top + rect.height / 2, 15);
+            createLightSparks(e?.clientX || rect.left + rect.width / 2, e?.clientY || rect.top + rect.height / 2, 15);
             if (autoPlayInterval) resetAutoProgress();
-        });
+        }
 
-        prevBtn.addEventListener('click', () => {
+        function goPrev() {
             currentIndex = (currentIndex - 1 + filteredQuotes.length) % filteredQuotes.length;
             renderQuote(currentIndex);
             if (autoPlayInterval) resetAutoProgress();
-        });
+        }
+
+        nextBtn.addEventListener('click', goNext);
+        prevBtn.addEventListener('click', goPrev);
 
         randomBtn.addEventListener('click', () => {
             let newIdx = currentIndex;
@@ -881,22 +1052,13 @@
 
         copyBtn.addEventListener('click', () => {
             const current = filteredQuotes[currentIndex];
-            const textarea = document.createElement('textarea');
-            textarea.value = `${current.text}\n— منى | ملاك الرحمة (2004)`;
-            textarea.style.position = 'fixed';
-            textarea.style.opacity = '0';
-            document.body.appendChild(textarea);
-            textarea.select();
-            try {
-                document.execCommand('copy');
-                showToast('تم نسخ العبارة بنجاح');
-            } catch {
-                showToast('تم تجهيز العبارة للنسخ');
-            }
-            document.body.removeChild(textarea);
+            copyTextFallback(`${current.text}\n— منى | نجمة الشمال (2004)`, 'تم نسخ العبارة بنجاح');
         });
 
-        /* التشغيل التلقائي */
+        copyDailyBtn.addEventListener('click', () => {
+            copyTextFallback(`${dailyQuoteEl.textContent}\n— رسالة اليوم إلى منى (2004)`, 'تم نسخ رسالة اليوم');
+        });
+
         function resetAutoProgress() {
             let elapsed = 0;
             autoProgressBar.style.width = '0%';
@@ -934,15 +1096,13 @@
             }
         });
 
-        /* تبديل الثيمات */
         themeBtn.addEventListener('click', () => {
             currentThemeIdx = (currentThemeIdx + 1) % themes.length;
-            const t = themes[currentThemeIdx];
-            document.body.className = `flex flex-col items-center justify-start px-3 sm:px-6 py-5 sm:py-8 relative ${t.className}`;
-            themeLabel.textContent = t.label;
+            applyBodyClasses();
+            themeLabel.textContent = themes[currentThemeIdx].label;
         });
 
-        /* نافذة المفضلة */
+        /* نافذة المفضلة والتصدير */
         function renderFavoritesModal() {
             favsList.innerHTML = '';
             if (favorites.length === 0) {
@@ -961,9 +1121,9 @@
                 card.innerHTML = `
                     <div class="flex items-center justify-between text-[11px] text-[var(--accent-color)]">
                         <span><i class="fa-solid ${item.icon} ml-1"></i>${item.catLabel}</span>
-                        <button data-remove="${item.id}" class="text-white/50 hover:text-red-300 transition"><i class="fa-solid fa-trash-can"></i></button>
+                        <button data-remove="${item.id}" class="text-white/50 hover:text-red-300 transition cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
                     </div>
-                    <p class="font-amiri text-lg text-white/95 leading-relaxed">${item.text}</p>
+                    <p class="font-amiri text-lg text-white/95 leading-relaxed no-clip-text">${item.text}</p>
                 `;
                 card.querySelector('[data-remove]').addEventListener('click', () => {
                     favorites = favorites.filter(f => f !== item.id);
@@ -974,6 +1134,18 @@
                 favsList.appendChild(card);
             });
         }
+
+        exportFavsBtn.addEventListener('click', () => {
+            if (favorites.length === 0) {
+                showToast('لا توجد عبارات محفوظة للتصدير');
+                return;
+            }
+            const lines = favorites.map((id, i) => {
+                const item = allQuotes.find(q => q.id === id);
+                return item ? `${i + 1}. [${item.catLabel}] ${item.text}` : '';
+            }).filter(Boolean);
+            copyTextFallback(`رسائل منى المحفوظة ( 2004)\n\n${lines.join('\n\n')}`, 'تم نسخ جميع المفضلة للتصدير');
+        });
 
         openFavsBtn.addEventListener('click', () => {
             renderFavoritesModal();
@@ -991,8 +1163,45 @@
             }
         });
 
+        /* نافذة بطاقة الإهداء */
+        openGiftBtn.addEventListener('click', () => {
+            const current = filteredQuotes[currentIndex];
+            giftQuoteText.textContent = current.text;
+            giftDate.textContent = new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
+            giftModal.classList.remove('hidden');
+            giftModal.classList.add('flex');
+        });
+        closeGiftBtn.addEventListener('click', () => {
+            giftModal.classList.add('hidden');
+            giftModal.classList.remove('flex');
+        });
+        giftModal.addEventListener('click', (e) => {
+            if (e.target === giftModal) {
+                giftModal.classList.add('hidden');
+                giftModal.classList.remove('flex');
+            }
+        });
+        printGiftBtn.addEventListener('click', () => window.print());
+        copyGiftBtn.addEventListener('click', () => {
+            copyTextFallback(`بطاقة تقدير وإلهام — منى (نجمة الشمال •  2004)\n${giftDate.textContent}\n\n${giftQuoteText.textContent}`, 'تم نسخ نص بطاقة الإهداء');
+        });
+
+        /* اختصارات لوحة المفاتيح */
+        document.addEventListener('keydown', (e) => {
+            const isModalOpen = !favsModal.classList.contains('hidden') || !giftModal.classList.contains('hidden') || welcomeOverlay.style.display !== 'none';
+            if (isModalOpen) return;
+            if (e.code === 'Space') {
+                e.preventDefault();
+                goNext();
+            } else if (e.key === 'ArrowLeft') {
+                goNext();
+            } else if (e.key === 'ArrowRight') {
+                goPrev();
+            }
+        });
+
         /* =========================================================
-           3. خلفية الكانفاس الهادئة: جزيئات ضوئية وخطوط هندسية دقيقة
+           3. خلفية الكانفاس: جزيئات ضوئية مترابطة
            ========================================================= */
         const canvas = document.getElementById('bg-canvas');
         const ctx = canvas.getContext('2d');
@@ -1019,7 +1228,6 @@
             ctx.clearRect(0, 0, width, height);
             const particleColor = getComputedStyle(document.body).getPropertyValue('--particle-color').trim() || 'rgba(126, 232, 225, 0.45)';
 
-            // تحديث ورسم الجزيئات الضوئية
             for (let i = 0; i < nodes.length; i++) {
                 const n = nodes[i];
                 n.x += n.vx;
@@ -1034,7 +1242,6 @@
                 ctx.globalAlpha = n.alpha;
                 ctx.fill();
 
-                // خطوط هندسية طبية رقيقة تربط الجزيئات القريبة
                 for (let j = i + 1; j < nodes.length; j++) {
                     const m = nodes[j];
                     const dx = n.x - m.x;
@@ -1061,7 +1268,6 @@
             initParticles();
         });
 
-        /* التهيئة عند التحميل */
         window.onload = function () {
             tapCounterEl.textContent = tapCount;
             const daySeed = new Date().getDate() + new Date().getMonth() * 31;
